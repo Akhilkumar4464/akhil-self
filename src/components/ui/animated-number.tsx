@@ -30,7 +30,12 @@ export function AnimatedNumber({
   const [displayValue, setDisplayValue] = useState(from);
 
   useEffect(() => {
-    if (!isInView || prefersReduced) return;
+    if (!isInView) return;
+
+    if (prefersReduced) {
+      const id = requestAnimationFrame(() => setDisplayValue(value));
+      return () => cancelAnimationFrame(id);
+    }
 
     let frameId = 0;
     const startTime = performance.now();
@@ -51,12 +56,10 @@ export function AnimatedNumber({
     return () => cancelAnimationFrame(frameId);
   }, [isInView, value, from, durationMs, prefersReduced]);
 
-  const renderedValue = prefersReduced ? value : displayValue;
-
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>
       {prefix}
-      {renderedValue}
+      {displayValue}
       {suffix}
     </span>
   );

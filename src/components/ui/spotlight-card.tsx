@@ -46,16 +46,14 @@ export function SpotlightCard({
         className
       )}
     >
-      {!prefersReduced && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-px rounded-xl transition-opacity duration-300"
-          style={{
-            opacity: isHovered ? 1 : 0,
-            background: `radial-gradient(340px circle at ${coords.x}px ${coords.y}px, var(--accent-soft), transparent 65%)`,
-          }}
-        />
-      )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px rounded-xl transition-opacity duration-300 motion-reduce:hidden"
+        style={{
+          opacity: isHovered ? 1 : 0,
+          background: `radial-gradient(340px circle at ${coords.x}px ${coords.y}px, var(--accent-soft), transparent 65%)`,
+        }}
+      />
       <div className="relative z-10">{children}</div>
     </div>
   );

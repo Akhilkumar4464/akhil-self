@@ -19,6 +19,7 @@ interface MagneticButtonProps {
 
 /**
  * Eldora UI-inspired magnetic CTA button with crisp emerald contrast.
+ * Uses CSS `motion-reduce:hidden` for shimmer so SSR and client DOM stay identical.
  */
 export function MagneticButton({
   children,
@@ -60,10 +61,10 @@ export function MagneticButton({
 
   const innerContent = (
     <>
-      {shimmer && variant === "primary" && !prefersReduced && (
+      {shimmer && variant === "primary" && (
         <span
           aria-hidden="true"
-          className="animate-shimmer-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+          className="animate-shimmer-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent motion-reduce:hidden"
         />
       )}
       <span className="relative z-10 inline-flex items-center gap-2">
@@ -77,7 +78,7 @@ export function MagneticButton({
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      animate={prefersReduced ? undefined : { x: offset.x, y: offset.y }}
+      animate={{ x: offset.x, y: offset.y }}
       transition={{ type: "spring", stiffness: 280, damping: 20, mass: 0.4 }}
       className="inline-block"
     >

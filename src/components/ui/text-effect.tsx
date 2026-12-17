@@ -1,11 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface TextEffectProps {
   children: string;
   as?: "h1" | "h2" | "h3" | "p" | "span";
+  id?: string;
   className?: string;
   delay?: number;
   stagger?: number;
@@ -13,24 +14,21 @@ interface TextEffectProps {
 
 /**
  * Motion Primitives-style smooth per-word entrance for headlines and taglines.
+ * MotionConfig reducedMotion="user" handles reduced-motion cleanly without SSR mismatch.
  */
 export function TextEffect({
   children,
   as = "p",
+  id,
   className,
   delay = 0,
   stagger = 0.035,
 }: TextEffectProps) {
-  const prefersReduced = useReducedMotion();
   const words = children.split(" ");
   const Tag = as;
 
-  if (prefersReduced) {
-    return <Tag className={className}>{children}</Tag>;
-  }
-
   return (
-    <Tag className={cn("inline-block", className)}>
+    <Tag id={id} className={cn("inline-block", className)}>
       <span className="sr-only">{children}</span>
       <span aria-hidden="true" className="inline">
         {words.map((word, index) => (

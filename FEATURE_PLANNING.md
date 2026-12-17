@@ -164,7 +164,21 @@ Accessible keyboard-navigable accordion (`aria-expanded`, `aria-controls`) cover
 
 ---
 
-## 3. Phased Build & Verification Roadmap
+## 3. Animation Blueprint (Powered by Selected Libraries)
+
+All animations run on GPU-composited properties (`transform`, `opacity`) inside `<MotionConfig reducedMotion="user">` with zero heavy bouncing or spinning:
+
+| Library | Animated Components & Effects Used | Sections |
+| --- | --- | --- |
+| **Eldora UI** | Animated gradient/grid glow background, subtle parallax layer, magnetic/shimmer CTA buttons, spotlight tier border | Hero, Pricing, CTAs |
+| **Motion Primitives** | `TextEffect` headline reveal, `InView` scroll reveals, `AnimatedNumber` Lighthouse counters (`54 → 85`), `AnimatedBackground` active nav/tab indicator | Navbar, Hero, Why Work With Me, Tech Stack |
+| **Cult UI** | Interactive hover-reveal / expandable case-study cards, sleek glowing card borders, interactive grid cards | Services, Featured Work, Tech Stack |
+| **HeroUI** | Smooth spring-animated `Accordion` expand/collapse, mobile `Drawer` slide-in, accessible `Select` dropdown & form focus transitions | Navbar (Mobile), FAQ, Contact Form |
+| **21st.dev** | Animated step connector/timeline progression, staggered comparison card entrances | Process, Pricing |
+
+---
+
+## 4. Phased Build & Verification Roadmap
 
 | Phase | Scope | Deliverables |
 | --- | --- | --- |
@@ -176,7 +190,7 @@ Accessible keyboard-navigable accordion (`aria-expanded`, `aria-controls`) cover
 
 ---
 
-## 4. Acceptance Checklist (Step 2 Completion Criteria)
+## 5. Acceptance Checklist (Step 2 Completion Criteria)
 
 - [ ] `BRAND_NAME` defined once in `src/config/site.ts` and referenced across Navbar, Hero, JSON-LD, and Footer
 - [ ] Dark mode default + light mode toggle working without hydration mismatch

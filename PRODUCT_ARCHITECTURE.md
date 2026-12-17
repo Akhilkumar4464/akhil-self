@@ -50,18 +50,19 @@ src/
 ├── models/
 │   └── Enquiry.ts               # Mongoose model: name, phone, email, businessType, budgetRange, details, metadata
 └── components/
+    ├── ui/                      # Registry / copy-paste primitives (Cult UI, Motion Primitives, Eldora UI, 21st.dev)
     ├── layout/
     │   ├── Navbar.tsx           # Sticky header, logo, section links, ThemeToggle, Quote CTA, mobile menu
     │   ├── Footer.tsx           # Quick links, social links, location, dynamic copyright with BRAND_NAME
-    │   ├── ThemeProvider.tsx    # Dark-default theme state synced with localStorage & <html> class
+    │   ├── ThemeProvider.tsx    # Dark-default theme state + HeroUIProvider synced with localStorage & <html> class
     │   ├── ThemeToggle.tsx      # Accessible sun/moon toggle with aria-label
     │   └── FloatingWhatsApp.tsx # Fixed bottom-right WhatsApp button (wa.me/917014386107)
     ├── motion/
     │   ├── MotionConfigProvider.tsx # Wraps app with <MotionConfig reducedMotion="user">
-    │   ├── Reveal.tsx           # Viewport-triggered fade/translate entrance (viewport={{ once: true }})
+    │   ├── Reveal.tsx           # Motion Primitives / Framer Motion viewport reveal (viewport={{ once: true }})
     │   ├── StaggerGroup.tsx     # Staggered children container for service/case-study cards
-    │   ├── MagneticButton.tsx   # Subtle pointer-follow CTA button (disabled on touch/reduced-motion)
-    │   └── AnimatedCounter.tsx  # Smooth numeric count-up (e.g., Lighthouse 54 -> 85)
+    │   ├── MagneticButton.tsx   # Eldora UI / Motion Primitives pointer-follow CTA (disabled on touch/reduced-motion)
+    │   └── AnimatedCounter.tsx  # Motion Primitives numeric count-up (e.g., Lighthouse 54 -> 85)
     └── sections/
         ├── Hero.tsx
         ├── Services.tsx
@@ -116,6 +117,22 @@ src/
 - **Display / Headings**: `Plus Jakarta Sans` or `Space Grotesk` (`variable: "--font-display"`)
 - **Body / UI**: `Inter` or `Geist` (`variable: "--font-sans"`)
 - Loaded via `next/font/google` (or `geist/font`) with `display: "swap"` to eliminate FOIT/CLS.
+
+### UI & Motion Library Integration Strategy
+To achieve a modern, high-craft UI without bloating the mobile JS bundle or breaking style consistency, libraries are divided by responsibility:
+
+| Library | Integration Method | Role in Architecture |
+| --- | --- | --- |
+| **Eldora UI** | Copy-paste / `shadcn` CLI (`src/components/ui/`) | Marketing & portfolio visuals: Hero ambient glow/grid backgrounds, magnetic/shimmer CTAs, bold visual accents |
+| **Motion Primitives** | Copy-paste / `shadcn` CLI (`src/components/ui/`) | Minimal, Apple-like micro-interactions: `AnimatedNumber` (Lighthouse `54 → 85`), smooth text/disclosure transitions, staggered reveals |
+| **Cult UI** | Copy-paste / `shadcn` CLI (`src/components/ui/`) | Sleek interactive cards & AI/SaaS aesthetic: interactive case-study cards (`GetYourDestination`, `DataVision-AI`, `SkillBridge`) & tech grid |
+| **HeroUI** | Modular npm (`@heroui/react` / tree-shaken component imports) | Accessible structured UI patterns: FAQ `Accordion`, Contact `Input` / `Select` / `Textarea`, `Chip` badges, `Drawer` / `Navbar` primitives |
+| **21st.dev** | `shadcn` CLI registry (`src/components/ui/`) | Selective registry picks for high-converting pricing comparison cards, process timeline stepper, and trust strip patterns |
+
+**Architectural Guardrails for Multi-Library Consistency:**
+- **Single Design Token Layer**: All copied primitives (`Cult UI`, `Motion Primitives`, `Eldora UI`, `21st.dev`) and HeroUI theme tokens are mapped to the same Tailwind CSS variables (neutral slate/zinc surfaces + single Indigo accent `#6366F1` / `#4F46E5`) so components never look mismatched.
+- **Bundle Discipline (Lighthouse 95+)**: Copy-paste components contain zero extra runtime dependencies beyond Framer Motion and Tailwind. HeroUI components are imported modularly inside `"use client"` leaf islands (e.g., FAQ and Contact form) or lazy-loaded below the fold with `next/dynamic`.
+- **Accessibility & Motion Safety**: Every animated primitive must inherit `<MotionConfig reducedMotion="user">` and preserve keyboard focus rings (`focus-visible`).
 
 ### Framer Motion Guidelines
 - Global `<MotionConfig reducedMotion="user">` wraps the entire app.

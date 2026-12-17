@@ -28,6 +28,7 @@ Convert business owners and startup founders (clinics, gyms, coaching centers, r
 ## 2. Full Section-by-Section Feature Specification
 
 ### 1. Sticky Navbar
+- **Library Mapping**: **HeroUI** (`Navbar` / mobile `Drawer` patterns) + **Motion Primitives** subtle active-link transition.
 - **Elements**:
   - Left: Brand logo/wordmark using `BRAND_NAME` (`Akhil Sharma`) linking to `#top`.
   - Center/Right: Section links (`Services`, `Work`, `Process`, `Pricing`, `About`, `FAQ`).
@@ -36,6 +37,7 @@ Convert business owners and startup founders (clinics, gyms, coaching centers, r
 - **Visual Style**: Translucent glassmorphic bar on scroll (`backdrop-blur-md`) with hairline bottom border.
 
 ### 2. Hero Section (`#top`)
+- **Library Mapping**: **Eldora UI** (animated gradient/glow background, magnetic/shimmer primary CTA) + **Motion Primitives** (clean text & trust-strip entrance).
 - **Content**:
   - Eyebrow badge: Location + availability indicator (e.g., *Neemrana, Rajasthan • Available for Delhi NCR, Jaipur & Remote Worldwide*).
   - Strong `<h1>` headline focused on business outcomes (speed, credibility, enquiries).
@@ -47,6 +49,7 @@ Convert business owners and startup founders (clinics, gyms, coaching centers, r
 - **Motion**: Subtle animated radial gradient/glow background + smooth staggered hero entrance (respecting `prefers-reduced-motion`).
 
 ### 3. Services Section (`#services`)
+- **Library Mapping**: **21st.dev** / **Cult UI** sleek interactive cards with **Motion Primitives** staggered reveal.
 6 responsive cards (`1 col` mobile -> `2 col` tablet -> `3 col` desktop) with Lucide icons, clear business benefit copy, and INR starting prices:
 
 | Service | Starting Price | Target Use Case |
@@ -61,6 +64,7 @@ Convert business owners and startup founders (clinics, gyms, coaching centers, r
 - **Section CTA**: `"Not sure what fits your business? Get a Free Quote →"`
 
 ### 4. Why Work With Me (`#why-me`)
+- **Library Mapping**: **Motion Primitives** (`AnimatedNumber` counter for Lighthouse `54 → 85`) + **Cult UI** clean highlight cards.
 - **5 Core Pillars** presented with crisp icons and an animated proof highlight:
   1. **Proven Speed Optimization**: Real-world performance work — took a live app from **54 to 85 mobile Lighthouse** (with animated counter visualization).
   2. **SEO-Ready Builds**: Semantic HTML, clean metadata, `sitemap.xml`, `robots.txt`, and local JSON-LD schema out of the box.
@@ -70,6 +74,7 @@ Convert business owners and startup founders (clinics, gyms, coaching centers, r
 - **Section CTA**: `"Get a Free Quote"` / `"Chat on WhatsApp"`
 
 ### 5. Featured Work / Case Studies (`#work`)
+- **Library Mapping**: **Cult UI** (sleek, AI/product-focused interactive case-study cards) + **Eldora UI** (visual hover borders & Live/GitHub action buttons).
 3 structured case-study cards following the **Problem → Solution → Result** narrative, each featuring **Live Demo** and **GitHub** buttons with clearly marked URL placeholders in `src/config/site.ts`:
 
 1. **GetYourDestination**
@@ -91,6 +96,7 @@ Convert business owners and startup founders (clinics, gyms, coaching centers, r
 - **Section CTA**: `"Want results like these for your business? Get a Free Quote →"`
 
 ### 6. Process Section (`#process`)
+- **Library Mapping**: **21st.dev** registry stepper + **Motion Primitives** scroll-linked step reveal.
 4 animated sequential steps with clear deliverables:
 1. **Discovery Call** — Understand your business goals, audience, and timeline (15-min call or WhatsApp chat).
 2. **Design & Proposal** — Wireframe direction, fixed scope, transparent INR quote, and delivery milestones.
@@ -99,6 +105,7 @@ Convert business owners and startup founders (clinics, gyms, coaching centers, r
 - **Section CTA**: `"Start Step 1 — Book a Free Discovery Call / Get a Quote"`
 
 ### 7. Pricing Packages (`#pricing`)
+- **Library Mapping**: **21st.dev** pricing card layout + **Eldora UI** highlighted tier border/CTA.
 3 transparent comparison cards + `"Request a quote"` CTA on each:
 - **Starter** — Ideal for single-page business websites & high-converting landing pages (starting from ₹10,000). Includes mobile-first UI, WhatsApp/contact integration, basic SEO setup, Vercel deployment.
 - **Business** (Highlighted) — Ideal for growing businesses needing multi-page sites, booking/enquiry systems, or speed redesigns (starting from ₹15,000). Includes custom UI, MongoDB + email enquiry pipeline, local SEO + JSON-LD, analytics.
@@ -106,6 +113,7 @@ Convert business owners and startup founders (clinics, gyms, coaching centers, r
 - **Section CTA**: `"Request a quote"` per tier + `"Need custom scope? Chat on WhatsApp"`
 
 ### 8. Tech Stack (`#tech-stack`)
+- **Library Mapping**: **Cult UI** / **Motion Primitives** animated icon grid & subtle hover transitions.
 Animated icon grid showcasing production tools:
 - `React`, `Next.js`, `TypeScript`, `Node.js`, `MongoDB`, `Tailwind CSS`, `Vercel`, `OpenAI / Gemini APIs`
 - Brief business-friendly subtitle explaining why these matter (speed, reliability, scalability).
@@ -123,6 +131,7 @@ Animated icon grid showcasing production tools:
 - **Gate strictly behind `siteConfig.features.showTestimonials` (`false` by default / `NEXT_PUBLIC_SHOW_TESTIMONIALS !== "true"`)** so nothing renders in the DOM or UI until real client feedback is added.
 
 ### 11. FAQ Accordion (`#faq`)
+- **Library Mapping**: **HeroUI** `Accordion` (built-in WAI-ARIA keyboard navigation & smooth expand/collapse).
 Accessible keyboard-navigable accordion (`aria-expanded`, `aria-controls`) covering:
 1. **Project timelines** (typical turnaround: 1–2 weeks for landing pages, 2–4+ weeks for custom web apps)
 2. **Payment terms** (e.g., 50% upfront to start, 50% on completion before final handover)
@@ -133,6 +142,7 @@ Accessible keyboard-navigable accordion (`aria-expanded`, `aria-controls`) cover
 - **Section CTA**: `"Still have questions? Chat on WhatsApp or Get a Free Quote"`
 
 ### 12. Contact Section (`#contact`) + Floating WhatsApp
+- **Library Mapping**: **HeroUI** (`Input`, `Select`, `Textarea`, `Button` with accessible validation states) + **Eldora UI** / **Motion Primitives** CTA & floating WhatsApp entrance.
 - **Form Fields**:
   - `Name` (required)
   - `Phone / WhatsApp` (required)
@@ -159,7 +169,7 @@ Accessible keyboard-navigable accordion (`aria-expanded`, `aria-controls`) cover
 | Phase | Scope | Deliverables |
 | --- | --- | --- |
 | **Phase 1: Docs (Current)** | Architecture, feature planning, setup & checklist | `README.md`, `PRODUCT_ARCHITECTURE.md`, `FEATURE_PLANNING.md` |
-| **Phase 2: Foundation** | Next.js App Router scaffold, Tailwind theme tokens, `site.ts`, `.env.example`, fonts, Motion & Theme providers | Runnable shell app with dark/light toggle & SEO metadata |
+| **Phase 2: Foundation** | Next.js App Router scaffold, Tailwind theme tokens, HeroUI + `shadcn` CLI (`Cult UI`, `Motion Primitives`, `Eldora UI`, `21st.dev`) setup, `site.ts`, `.env.example`, fonts, Motion & Theme providers | Runnable shell app with dark/light toggle, unified accent tokens & SEO metadata |
 | **Phase 3: Backend & Lead Capture** | Mongoose `Enquiry` model, cached MongoDB helper, rate limiter, Zod schema, Resend/Nodemailer helper, `/api/contact` | Tested quote submission API with spam protection |
 | **Phase 4: Sections & Motion** | Build all 13 sections + hidden Testimonials + Floating WhatsApp + Framer Motion interactions | Complete responsive UI (`360px` to `1440px+`) |
 | **Phase 5: SEO, Audit & Deploy** | `sitemap.ts`, `robots.ts`, JSON-LD, `next/image` optimization, Lighthouse 95+ audit, Vercel deploy | Production-ready site |

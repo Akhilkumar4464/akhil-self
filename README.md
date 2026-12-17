@@ -46,7 +46,7 @@ All brand details are centralized in a single config module (`src/config/site.ts
 | Layer | Choice | Purpose |
 | --- | --- | --- |
 | **Framework** | Next.js (App Router) + TypeScript | SSR/SSG, metadata API, `sitemap.ts`, `robots.ts`, API routes |
-| **Styling** | Tailwind CSS + `next/font` (Display font + Inter/Geist) | Dark mode default with light mode toggle, single consistent accent color |
+| **Styling** | Tailwind CSS v4 + `next/font` (`Plus Jakarta Sans` + `GeistSans` + `GeistMono`) | Dedicated Obsidian Carbon (`#060709`) studio theme with Signal Emerald (`#10B981`) accent (no generic toggle) |
 | **UI Component System** | **HeroUI** (npm) + **shadcn CLI / 21st.dev** registry (`Cult UI`, `Eldora UI`) | Polished accessible form/accordion patterns + sleek interactive cards & marketing sections |
 | **Animations** | Framer Motion + **Motion Primitives** | Minimal Apple-like transitions, scroll-reveal, parallax, glow backgrounds, magnetic buttons, counters (with `prefers-reduced-motion`) |
 | **Database** | MongoDB + Mongoose | Persist validated quote/contact enquiries with connection caching |
@@ -93,7 +93,7 @@ akhil-self/
 │   │   └── Enquiry.ts            # Mongoose schema for quote/contact submissions
 │   └── components/
 │       ├── ui/                   # Copy-paste / shadcn CLI primitives (Cult UI, Motion Primitives, Eldora UI, 21st.dev)
-│       ├── layout/               # Navbar, Footer, ThemeToggle, FloatingWhatsApp (HeroUI + custom)
+│       ├── layout/               # Navbar, Footer, FloatingWhatsApp (HeroUI + custom)
 │       ├── motion/               # Reduced-motion-aware wrappers (Reveal, MagneticButton, Counter)
 │       └── sections/             # Hero, Services, WhyWorkWithMe, FeaturedWork, Process,
 │                                 # Pricing, TechStack, About, Testimonials (hidden), FAQ, Contact

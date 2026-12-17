@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 ### Architectural Principles
-1. **Server-First Rendering (RSC by Default)**: Keep `src/app/page.tsx` and static content sections as Server Components. Only interactive leaves (navbar mobile drawer, theme toggle, Framer Motion wrappers, FAQ accordion, contact form) use `"use client"`.
+1. **Server-First Rendering (RSC by Default)**: Keep `src/app/page.tsx` and static content sections as Server Components. Only interactive leaves (navbar mobile drawer, Framer Motion wrappers, FAQ accordion, contact form) use `"use client"`.
 2. **Centralized Brand & Content Config**: `src/config/site.ts` holds `BRAND_NAME`, contact channels, navigation items, service tiers, case studies, pricing packages, bio, and FAQs. Zero hardcoded brand strings scattered across JSX.
 3. **Progressive & Lazy Below-the-Fold Hydration**: Above-the-fold Hero + Navbar load immediately with minimal JS; heavy interactive sections below the fold (e.g., Contact form, FAQ, Tech Stack grid) can be code-split via `next/dynamic` while keeping semantic HTML SSR-rendered for SEO.
 4. **Zero Fake Metrics / Zero Fake Social Proof**: Testimonials exist in the codebase behind `SHOW_TESTIMONIALS = false` (`NEXT_PUBLIC_SHOW_TESTIMONIALS`) and are not rendered to production visitors until real reviews are added.
@@ -31,7 +31,7 @@ flowchart LR
 ```text
 src/
 ├── app/
-│   ├── layout.tsx               # Root layout: next/font, dark-default ThemeProvider, JSON-LD, Analytics
+│   ├── layout.tsx               # Root layout: next/font (Plus Jakarta Sans, GeistSans, GeistMono), JSON-LD, Analytics
 │   ├── page.tsx                 # Main landing page assembling sections 1–13
 │   ├── globals.css              # Tailwind directives, CSS custom properties (surface/accent tokens)
 │   ├── sitemap.ts               # Generates /sitemap.xml with canonical URL
@@ -52,10 +52,8 @@ src/
 └── components/
     ├── ui/                      # Registry / copy-paste primitives (Cult UI, Motion Primitives, Eldora UI, 21st.dev)
     ├── layout/
-    │   ├── Navbar.tsx           # Sticky header, logo, section links, ThemeToggle, Quote CTA, mobile menu
+    │   ├── Navbar.tsx           # Sticky header, logo, section links, Quote CTA, mobile menu
     │   ├── Footer.tsx           # Quick links, social links, location, dynamic copyright with BRAND_NAME
-    │   ├── ThemeProvider.tsx    # Dark-default theme state + HeroUIProvider synced with localStorage & <html> class
-    │   ├── ThemeToggle.tsx      # Accessible sun/moon toggle with aria-label
     │   └── FloatingWhatsApp.tsx # Fixed bottom-right WhatsApp button (wa.me/917014386107)
     ├── motion/
     │   ├── MotionConfigProvider.tsx # Wraps app with <MotionConfig reducedMotion="user">
@@ -108,10 +106,10 @@ src/
 ## 4. Design System & Motion Architecture
 
 ### Color & Surface Tokens
-- **Default Theme**: Dark mode (`<html class="dark">` by default, toggleable to light mode with zero flash via inline init script or `next-themes`).
-- **Neutral Base**: Slate / Zinc scale (`#09090B` background, `#111115` elevated cards, `#FAFAFA` primary text in dark mode; `#FFFFFF` / `#F8FAFC` surfaces with `#0F172A` text in light mode).
-- **Single Accent Color**: Indigo (`#6366F1` / `indigo-500` in dark mode, `#4F46E5` / `indigo-600` in light mode for WCAG AA contrast). Used consistently for primary CTAs, active nav highlights, focus rings, and subtle radial glow accents.
-- **Surfaces**: Rounded cards (`rounded-2xl`), hairline borders (`border-white/10` dark / `border-slate-200` light), soft shadows, and restrained glassmorphism on the sticky navbar (`backdrop-blur-md`).
+- **Dedicated Studio Theme**: Fixed Obsidian Carbon (`#060709`) dark aesthetic (`<html class="dark" data-theme="dark">`), with no generic light/dark toggle.
+- **Neutral Base**: Deep architectural carbon surfaces (`#060709` canvas, `#0C0E12` cards, `#12151B` elevated surfaces, `#F4F4F0` warm ivory text, `#94A3B8` muted copy).
+- **Single Accent Color**: Signal Emerald (`#10B981` primary / `#34D399` luminous highlight / `#031910` button ink for WCAG AAA contrast). Used consistently for primary CTAs, active nav highlights, focus rings, and subtle architectural horizon glow.
+- **Surfaces**: Crisp `rounded-xl` architectural cards, hairline borders (`rgba(255, 255, 255, 0.08)`), subtle drafting grid, and restrained glassmorphism on the sticky navbar (`backdrop-blur-md`).
 
 ### Typography (`next/font`)
 - **Display / Headings**: `Plus Jakarta Sans` or `Space Grotesk` (`variable: "--font-display"`)
@@ -130,7 +128,7 @@ To achieve a modern, high-craft UI without bloating the mobile JS bundle or brea
 | **21st.dev** | `shadcn` CLI registry (`src/components/ui/`) | Selective registry picks for high-converting pricing comparison cards, process timeline stepper, and trust strip patterns |
 
 **Architectural Guardrails for Multi-Library Consistency:**
-- **Single Design Token Layer**: All copied primitives (`Cult UI`, `Motion Primitives`, `Eldora UI`, `21st.dev`) and HeroUI theme tokens are mapped to the same Tailwind CSS variables (neutral slate/zinc surfaces + single Indigo accent `#6366F1` / `#4F46E5`) so components never look mismatched.
+- **Single Design Token Layer**: All copied primitives (`Cult UI`, `Motion Primitives`, `Eldora UI`, `21st.dev`) and HeroUI theme tokens are mapped to the same Tailwind CSS variables (Obsidian Carbon surfaces + Signal Emerald `#10B981` accent) so components feel cohesive and bespoke.
 - **Bundle Discipline (Lighthouse 95+)**: Copy-paste components contain zero extra runtime dependencies beyond Framer Motion and Tailwind. HeroUI components are imported modularly inside `"use client"` leaf islands (e.g., FAQ and Contact form) or lazy-loaded below the fold with `next/dynamic`.
 - **Accessibility & Motion Safety**: Every animated primitive must inherit `<MotionConfig reducedMotion="user">` and preserve keyboard focus rings (`focus-visible`).
 

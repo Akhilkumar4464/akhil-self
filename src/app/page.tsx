@@ -2,13 +2,14 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { Services } from "@/components/sections/Services";
+import { WhyWorkWithMe } from "@/components/sections/WhyWorkWithMe";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { siteConfig } from "@/config/site";
 
 /**
- * Step 2 layout shell: Sticky Navbar, Animated Hero, Footer, and Floating WhatsApp.
- * Services, Why Work With Me, Case Studies, Process, Pricing, Tech Stack,
- * About, FAQ, and Contact will be mounted incrementally in Steps 3–5.
+ * Step 3 build: Navbar, Hero, Services, Why Work With Me, Footer, and Floating WhatsApp.
+ * Featured Work, Process, Pricing, Tech Stack, About, FAQ, and Contact mount in Steps 4–5.
  */
 export default function HomePage() {
   return (
@@ -17,19 +18,20 @@ export default function HomePage() {
 
       <main id="main-content" className="flex-1">
         <Hero />
+        <Services />
+        <WhyWorkWithMe />
 
-        {/* Temporary anchor targets for Step 2 navigation verification */}
+        {/* Temporary anchor targets for Steps 4–5 */}
         <section
           id="work"
           className="mx-auto max-w-6xl border-b border-[var(--border)] px-4 py-12 sm:px-6"
         >
           <p className="font-mono-tech text-xs uppercase tracking-wider text-[var(--muted)]">
-            Coming in Steps 3–5
+            Coming in Steps 4–5
           </p>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Services, Why Work With Me, Featured Work, Process, Pricing, Tech
-            Stack, About, FAQ, and the MongoDB + Email Quote Form will mount
-            here next.
+            Featured Work (3 case studies), Process, Pricing, Tech Stack, About,
+            FAQ, and the MongoDB + Email Quote Form will mount here next.
           </p>
         </section>
 

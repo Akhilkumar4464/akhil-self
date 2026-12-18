@@ -156,9 +156,9 @@ export function Contact() {
           </p>
         </InView>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.25fr_0.85fr] lg:items-start">
-          {/* Quote Form */}
-          <InView>
+        <div className="mt-10 grid gap-8 lg:grid-cols-[0.85fr_1.25fr] lg:items-start">
+          {/* Quote Form (right column on desktop, first on mobile) */}
+          <InView className="lg:order-2">
             <SpotlightCard highlighted>
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 {/* Honeypot anti-spam field */}
@@ -435,8 +435,8 @@ export function Contact() {
             </SpotlightCard>
           </InView>
 
-          {/* Direct Contact & Call Card */}
-          <InView delay={0.1} className="space-y-5">
+          {/* Direct Contact & Call Card (left column on desktop) */}
+          <InView delay={0.1} className="space-y-5 lg:order-1">
             <SpotlightCard className="space-y-5">
               <div>
                 <p className="font-mono-tech text-xs font-semibold uppercase tracking-wider text-[var(--accent-bright)]">

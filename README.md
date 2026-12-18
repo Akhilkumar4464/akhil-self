@@ -64,18 +64,19 @@ akhil-self/
 ├── PRODUCT_ARCHITECTURE.md
 ├── FEATURE_PLANNING.md
 ├── .env.example
+├── eslint.config.mjs
 ├── next.config.ts
-├── tailwind.config.ts
+├── postcss.config.mjs
 ├── tsconfig.json
 ├── public/
-│   ├── og-image.png              # [PLACEHOLDER] 1200x630 Open Graph image
-│   ├── favicon.ico               # [PLACEHOLDER] Brand favicon
-│   └── projects/                 # Optimized project preview screenshots
+│   └── projects/                 # [PLACEHOLDER] SVG previews (replace with real screenshots)
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx            # Fonts, theme provider, Analytics, JSON-LD
+│   │   ├── layout.tsx            # Fonts, Open Graph/Twitter metadata, Analytics, JSON-LD
 │   │   ├── page.tsx              # Composes all 13 sections + lazy-loaded below-the-fold islands
-│   │   ├── globals.css           # Theme CSS variables, focus-visible styles
+│   │   ├── globals.css           # Obsidian Carbon & Signal Emerald tokens, focus-visible styles
+│   │   ├── icon.svg              # Studio SVG favicon (replace or add favicon.ico if preferred)
+│   │   ├── opengraph-image.tsx   # Dynamic 1200x630 Open Graph / Twitter card image
 │   │   ├── sitemap.ts            # Dynamic XML sitemap
 │   │   ├── robots.ts             # Crawler directives
 │   │   └── api/
@@ -87,14 +88,16 @@ akhil-self/
 │   │   ├── mongodb.ts            # Cached Mongoose connection for serverless functions
 │   │   ├── mailer.ts             # Resend / Nodemailer email notification wrapper
 │   │   ├── rate-limit.ts         # IP-based rate limiter for /api/contact
+│   │   ├── utils.ts              # Tailwind class merge helper
 │   │   └── validations/
 │   │       └── contact.ts        # Shared Zod schema for client & server validation
 │   ├── models/
 │   │   └── Enquiry.ts            # Mongoose schema for quote/contact submissions
 │   └── components/
+│       ├── seo/                  # ProfessionalService JSON-LD structured data
 │       ├── ui/                   # Copy-paste / shadcn CLI primitives (Cult UI, Motion Primitives, Eldora UI, 21st.dev)
 │       ├── layout/               # Navbar, Footer, FloatingWhatsApp (HeroUI + custom)
-│       ├── motion/               # Reduced-motion-aware wrappers (Reveal, MagneticButton, Counter)
+│       ├── motion/               # Reduced-motion-aware MotionConfigProvider
 │       └── sections/             # Hero, Services, WhyWorkWithMe, FeaturedWork, Process,
 │                                 # Pricing, TechStack, About, Testimonials (hidden), FAQ, Contact
 ```
@@ -148,8 +151,8 @@ NEXT_PUBLIC_SHOW_TESTIMONIALS=false
 ## 6. Placeholder Checklist (To Replace Before Launch)
 
 - [ ] **Project Live Demo & GitHub URLs** in `src/config/site.ts` for `GetYourDestination`, `DataVision-AI`, and `SkillBridge`
-- [ ] **Project Preview Images** in `public/projects/` (or verified screenshots via `next/image`)
+- [ ] **Project Preview Images** in `public/projects/` (replace placeholder `.svg` graphics with real app screenshots)
 - [ ] **Booking Link** (`NEXT_PUBLIC_BOOK_CALL_URL`, e.g., Cal.com or Calendly 15-min discovery call link)
-- [ ] **Open Graph Image** (`public/og-image.png`, 1200×630) and **Favicon** (`public/favicon.ico`, `apple-touch-icon.png`)
+- [ ] **Custom Open Graph Image / Favicon** (dynamic `src/app/opengraph-image.tsx` and `src/app/icon.svg` are ready out of the box — replace or add `public/og-image.png` / `public/favicon.ico` if you want bespoke raster artwork)
 - [ ] **Real Client Testimonials** (keep `NEXT_PUBLIC_SHOW_TESTIMONIALS=false` until real, verified client reviews exist — never publish placeholder reviews)
 - [ ] **Custom Domain & Canonical URL** (`NEXT_PUBLIC_SITE_URL`)

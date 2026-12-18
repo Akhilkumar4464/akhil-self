@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/react";
 import { MotionConfigProvider } from "@/components/motion/MotionConfigProvider";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -14,15 +15,57 @@ const plusJakartaSans = localFont({
   display: "swap",
 });
 
+const siteTitle = `${siteConfig.brandName} — Web Development Studio | Neemrana, Delhi NCR & Jaipur`;
+const siteDescription = `${siteConfig.tagline}. Full-stack Next.js, React, and Node.js web development in Neemrana, Rajasthan, serving Delhi NCR, Jaipur, and clients worldwide, remote.`;
+
+export const viewport: Viewport = {
+  themeColor: "#060709",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.brandName} — Web Development Studio | Neemrana, Delhi NCR & Jaipur`,
+    default: siteTitle,
     template: `%s | ${siteConfig.brandName}`,
   },
-  description: `${siteConfig.tagline}. Full-stack Next.js, React, and Node.js developer based in Neemrana, Rajasthan, serving Delhi NCR, Jaipur, and clients worldwide.`,
+  description: siteDescription,
+  keywords: [
+    "web development Neemrana",
+    "freelance web developer Rajasthan",
+    "Next.js developer Delhi NCR",
+    "website design Jaipur",
+    "React full-stack developer India",
+    siteConfig.brandName,
+  ],
+  authors: [{ name: siteConfig.brandName, url: siteConfig.siteUrl }],
+  creator: siteConfig.brandName,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: siteConfig.brandName,
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -38,6 +81,7 @@ export default function RootLayout({
       className={`dark ${GeistSans.variable} ${GeistMono.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-fg)]">
+        <JsonLd />
         <MotionConfigProvider>{children}</MotionConfigProvider>
         <Analytics />
       </body>

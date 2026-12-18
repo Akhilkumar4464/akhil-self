@@ -29,7 +29,9 @@ export interface CaseStudyItem {
   result: string;
   metricsBadge: string;
   techStack: string[];
-  // TODO: Replace placeholder URLs with your verified live deployment and GitHub repository URLs.
+  // TODO: Replace placeholder preview graphics and URLs with live screenshots & deployment links.
+  image: string;
+  imageAlt: string;
   liveUrl: string;
   githubUrl: string;
   isPlaceholderUrls: boolean;
@@ -235,7 +237,9 @@ export const siteConfig = {
         "Took the live application from 54 to 85 mobile Lighthouse score with smoother interactions on mid-range smartphones.",
       metricsBadge: "Mobile Lighthouse 54 → 85",
       techStack: ["React", "Node.js", "MongoDB", "Gemini API"],
-      // TODO: Replace with live demo URL and GitHub repo URL
+      // TODO: Replace placeholder screenshot & URLs with live demo and GitHub repo URLs
+      image: "/projects/getyourdestination.svg",
+      imageAlt: "GetYourDestination AI interview-prep web application performance preview showing mobile Lighthouse 54 to 85",
       liveUrl: "https://example.com/getyourdestination-placeholder",
       githubUrl: "https://github.com/akhilkumar4464",
       isPlaceholderUrls: true,
@@ -252,7 +256,9 @@ export const siteConfig = {
         "Delivered crisp workflows backed by a 93/100/100/100 desktop Lighthouse audit across Performance, Accessibility, Best Practices, and SEO.",
       metricsBadge: "Desktop Lighthouse 93/100/100/100",
       techStack: ["Next.js 14", "TypeScript", "OpenAI"],
-      // TODO: Replace with live demo URL and GitHub repo URL
+      // TODO: Replace placeholder screenshot & URLs with live demo and GitHub repo URLs
+      image: "/projects/datavision-ai.svg",
+      imageAlt: "DataVision-AI platform preview showing chart visualization and 93/100/100/100 desktop Lighthouse score",
       liveUrl: "https://example.com/datavision-ai-placeholder",
       githubUrl: "https://github.com/akhilkumar4464",
       isPlaceholderUrls: true,
@@ -269,7 +275,9 @@ export const siteConfig = {
         "Achieved 99 Performance and 100 Best Practices on desktop Lighthouse while maintaining clean full-stack API separation.",
       metricsBadge: "Desktop Lighthouse 99 Perf • 100 Best Practices",
       techStack: ["Next.js 16", "MongoDB", "JWT Auth", "REST API"],
-      // TODO: Replace with live demo URL and GitHub repo URL
+      // TODO: Replace placeholder screenshot & URLs with live demo and GitHub repo URLs
+      image: "/projects/skillbridge.svg",
+      imageAlt: "SkillBridge freelance marketplace preview showing 99 Performance and 100 Best Practices desktop Lighthouse scores",
       liveUrl: "https://example.com/skillbridge-placeholder",
       githubUrl: "https://github.com/akhilkumar4464",
       isPlaceholderUrls: true,

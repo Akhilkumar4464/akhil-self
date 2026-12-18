@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   ArrowUpRight,
   ExternalLink,
@@ -70,6 +71,17 @@ export function FeaturedWork() {
                     <p className="mt-0.5 text-xs font-medium text-[var(--muted)]">
                       {project.subtitle}
                     </p>
+                  </div>
+
+                  {/* Preview Image via next/image */}
+                  <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg)]">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width={640}
+                      height={360}
+                      className="h-auto w-full object-cover"
+                    />
                   </div>
 
                   {/* Problem -> Solution -> Result */}

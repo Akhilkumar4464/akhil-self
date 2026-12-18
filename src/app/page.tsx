@@ -1,15 +1,19 @@
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { Hero } from "@/components/sections/Hero";
+import { Pricing } from "@/components/sections/Pricing";
+import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
 import { WhyWorkWithMe } from "@/components/sections/WhyWorkWithMe";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { siteConfig } from "@/config/site";
 
 /**
- * Step 3 build: Navbar, Hero, Services, Why Work With Me, Footer, and Floating WhatsApp.
- * Featured Work, Process, Pricing, Tech Stack, About, FAQ, and Contact mount in Steps 4–5.
+ * Step 4 build: Navbar, Hero, Services, Why Work With Me, Featured Work,
+ * Process, Pricing, Footer, and Floating WhatsApp.
+ * Tech Stack, About, hidden Testimonials, FAQ, and Contact + API mount in Step 5.
  */
 export default function HomePage() {
   return (
@@ -20,18 +24,22 @@ export default function HomePage() {
         <Hero />
         <Services />
         <WhyWorkWithMe />
+        <FeaturedWork />
+        <Process />
+        <Pricing />
 
-        {/* Temporary anchor targets for Steps 4–5 */}
+        {/* Temporary anchor targets for Step 5 */}
         <section
-          id="work"
+          id="about"
           className="mx-auto max-w-6xl border-b border-[var(--border)] px-4 py-12 sm:px-6"
         >
           <p className="font-mono-tech text-xs uppercase tracking-wider text-[var(--muted)]">
-            Coming in Steps 4–5
+            Coming in Step 5
           </p>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Featured Work (3 case studies), Process, Pricing, Tech Stack, About,
-            FAQ, and the MongoDB + Email Quote Form will mount here next.
+            Tech Stack grid, About bio, hidden Testimonials component, FAQ
+            accordion, and the MongoDB + Email Contact Form will mount here
+            next.
           </p>
         </section>
 

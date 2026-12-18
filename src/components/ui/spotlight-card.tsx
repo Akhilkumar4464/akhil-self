@@ -12,6 +12,8 @@ interface SpotlightCardProps {
 
 /**
  * Cult UI / 21st.dev-inspired crisp architectural surface card with emerald spotlight.
+ * Layout/padding classes (`space-y-*`, `flex`, `gap-*`, `p-*`) are forwarded to
+ * the inner content wrapper so direct children receive spacing and flex alignment.
  */
 export function SpotlightCard({
   children,
@@ -39,11 +41,10 @@ export function SpotlightCard({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "relative overflow-hidden rounded-xl border bg-[var(--surface)] p-6 transition-colors duration-200",
+        "relative h-full overflow-hidden rounded-xl border bg-[var(--surface)] transition-colors duration-200",
         highlighted
           ? "border-[var(--accent)]/60 bg-[var(--surface-elevated)] shadow-[0_0_32px_rgba(16,185,129,0.08)]"
-          : "border-[var(--border)] hover:border-[var(--border-strong)]",
-        className
+          : "border-[var(--border)] hover:border-[var(--border-strong)]"
       )}
     >
       <div
@@ -54,7 +55,9 @@ export function SpotlightCard({
           background: `radial-gradient(340px circle at ${coords.x}px ${coords.y}px, var(--accent-soft), transparent 65%)`,
         }}
       />
-      <div className="relative z-10">{children}</div>
+      <div className={cn("relative z-10 h-full p-6", className)}>
+        {children}
+      </div>
     </div>
   );
 }

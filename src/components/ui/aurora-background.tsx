@@ -22,10 +22,10 @@ export function AuroraBackground({
         className="pointer-events-none absolute inset-0 -z-10"
       >
         <div
-          className="absolute inset-0 opacity-[0.045]"
+          className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
             backgroundSize: "64px 64px",
             maskImage:
               "radial-gradient(ellipse 85% 60% at 50% 0%, #000 55%, transparent 100%)",

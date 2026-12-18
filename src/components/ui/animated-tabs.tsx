@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -11,15 +11,20 @@ interface NavItem {
 
 interface AnimatedNavLinksProps {
   items: readonly NavItem[];
+  activeHref?: string | null;
   className?: string;
 }
 
 /**
- * Motion Primitives-style sliding pill highlight for navigation links.
+ * Motion Primitives-style sliding pill highlight synced with scroll & hover.
  */
-export function AnimatedNavLinks({ items, className }: AnimatedNavLinksProps) {
+export function AnimatedNavLinks({
+  items,
+  activeHref = null,
+  className,
+}: AnimatedNavLinksProps) {
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
-  const prefersReduced = useReducedMotion();
+  const currentTarget = hoveredHref ?? activeHref;
 
   return (
     <nav
@@ -28,7 +33,9 @@ export function AnimatedNavLinks({ items, className }: AnimatedNavLinksProps) {
       className={cn("flex items-center gap-1", className)}
     >
       {items.map((item) => {
-        const isHovered = hoveredHref === item.href;
+        const isHighlighted = currentTarget === item.href;
+        const isActive = activeHref === item.href;
+
         return (
           <a
             key={item.href}
@@ -36,18 +43,24 @@ export function AnimatedNavLinks({ items, className }: AnimatedNavLinksProps) {
             onMouseEnter={() => setHoveredHref(item.href)}
             onFocus={() => setHoveredHref(item.href)}
             onBlur={() => setHoveredHref(null)}
-            className="relative rounded-lg px-3 py-2 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--fg)]"
+            className={cn(
+              "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+              isActive
+                ? "text-[var(--fg)]"
+                : "text-[var(--muted)] hover:text-[var(--fg)]"
+            )}
           >
-            {isHovered && (
+            {isHighlighted && (
               <motion.span
-                layoutId="navbar-hover-pill"
-                transition={
-                  prefersReduced
-                    ? { duration: 0 }
-                    : { type: "spring", stiffness: 380, damping: 30 }
-                }
+                layoutId="navbar-active-pill"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]"
+                className={cn(
+                  "absolute inset-0 -z-10 rounded-lg border",
+                  isActive && !hoveredHref
+                    ? "border-[var(--accent)]/35 bg-[var(--accent-soft)]"
+                    : "border-[var(--border)] bg-[var(--surface-elevated)]"
+                )}
               />
             )}
             <span className="relative z-10">{item.label}</span>

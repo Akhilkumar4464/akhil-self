@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Button, Input, TextArea } from "@heroui/react";
+import { useSession } from "next-auth/react";
 import {
   ArrowUpRight,
   Calendar,
@@ -54,17 +56,31 @@ const fieldClassName =
  * honeypot spam protection, MongoDB + email API submission, and direct call/WhatsApp CTAs.
  */
 export function Contact() {
+  const { data: session } = useSession();
   const [form, setForm] = useState<FormState>(initialFormState);
+  const [touched, setTouched] = useState<{ name?: boolean; email?: boolean }>(
+    {}
+  );
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [serverMessage, setServerMessage] = useState("");
 
+  const displayName = touched.name
+    ? form.name
+    : form.name || session?.user?.name || "";
+  const displayEmail = touched.email
+    ? form.email
+    : form.email || session?.user?.email || "";
+
   const updateField = <K extends keyof FormState>(
     key: K,
     value: FormState[K]
   ) => {
+    if (key === "name" || key === "email") {
+      setTouched((prev) => ({ ...prev, [key]: true }));
+    }
     setForm((prev) => ({ ...prev, [key]: value }));
     if (key in fieldErrors) {
       setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
@@ -75,7 +91,13 @@ export function Contact() {
     event.preventDefault();
     setServerMessage("");
 
-    const parsed = contactSchema.safeParse(form);
+    const payload = {
+      ...form,
+      name: displayName,
+      email: displayEmail,
+    };
+
+    const parsed = contactSchema.safeParse(payload);
     if (!parsed.success) {
       const nextErrors: FieldErrors = {};
       for (const issue of parsed.error.issues) {
@@ -161,6 +183,23 @@ export function Contact() {
           <InView className="lg:order-2">
             <SpotlightCard highlighted>
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                {session?.user && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-3.5 py-2 text-xs">
+                    <span className="text-[var(--fg)]">
+                      Signed in as{" "}
+                      <strong className="text-[var(--accent-bright)]">
+                        {session.user.email}
+                      </strong>
+                    </span>
+                    <Link
+                      href="/dashboard"
+                      className="font-semibold text-[var(--accent-bright)] hover:underline"
+                    >
+                      View your quotes →
+                    </Link>
+                  </div>
+                )}
+
                 {/* Honeypot anti-spam field */}
                 <div
                   aria-hidden="true"
@@ -192,7 +231,7 @@ export function Contact() {
                       type="text"
                       required
                       placeholder="Rahul Verma"
-                      value={form.name}
+                      value={displayName}
                       onChange={(e) => updateField("name", e.target.value)}
                       className={cn(
                         fieldClassName,
@@ -247,7 +286,7 @@ export function Contact() {
                     type="email"
                     required
                     placeholder="you@yourbusiness.com"
-                    value={form.email}
+                    value={displayEmail}
                     onChange={(e) => updateField("email", e.target.value)}
                     className={cn(
                       fieldClassName,

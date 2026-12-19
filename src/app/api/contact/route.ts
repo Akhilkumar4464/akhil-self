@@ -1,5 +1,6 @@
 import { createHash } from "crypto";
 import { NextResponse } from "next/server";
+import { auth } from "@/auth";
 import { sendEnquiryNotification } from "@/lib/mailer";
 import { connectToDatabase } from "@/lib/mongodb";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -85,9 +86,11 @@ export async function POST(request: Request) {
   void _honeypot;
 
   try {
+    const session = await auth().catch(() => null);
     await connectToDatabase();
     await Enquiry.create({
       ...enquiryData,
+      userId: session?.user?.id ?? null,
       sourceIpHash: hashIp(clientIp),
     });
   } catch (error) {

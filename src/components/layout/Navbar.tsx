@@ -1,15 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Github,
+  LayoutDashboard,
   Linkedin,
+  LogIn,
+  LogOut,
   MessageCircle,
   Phone,
   Terminal,
+  UserPlus,
 } from "lucide-react";
+import { signOut, useSession } from "next-auth/react";
 import { AnimatedNavLinks } from "@/components/ui/animated-tabs";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { siteConfig } from "@/config/site";
@@ -20,10 +26,12 @@ import { cn } from "@/lib/utils";
  * and an advanced kinetic full-viewport mobile menu.
  */
 export function Navbar() {
+  const { data: session, status } = useSession();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const isAuthenticated = status === "authenticated" && Boolean(session?.user);
 
   useEffect(() => {
     const onScroll = () => {
@@ -129,7 +137,43 @@ export function Navbar() {
             className="hidden md:flex"
           />
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-2.5 md:flex">
+            {isAuthenticated ? (
+              <>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--fg)] transition-colors hover:border-[var(--accent)]"
+                >
+                  <LayoutDashboard
+                    className="h-3.5 w-3.5 text-[var(--accent-bright)]"
+                    aria-hidden="true"
+                  />
+                  Dashboard
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => signOut({ callbackUrl: "/" })}
+                  aria-label="Logout"
+                  title="Logout"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--muted)] transition-colors hover:border-red-500/50 hover:text-red-300"
+                >
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  Logout
+                </button>
+              </>
+            ) : (
+              <Link
+                href="/login"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--fg)] transition-colors hover:border-[var(--accent)]"
+              >
+                <LogIn
+                  className="h-3.5 w-3.5 text-[var(--accent-bright)]"
+                  aria-hidden="true"
+                />
+                Sign In
+              </Link>
+            )}
+
             <MagneticButton
               href="#contact"
               className="min-h-[40px] px-4 py-2 text-xs sm:text-sm"
@@ -319,6 +363,55 @@ export function Navbar() {
                 className="space-y-4 border-t border-[var(--border)] pt-5"
               >
                 <div className="grid grid-cols-1 gap-2.5">
+                  {isAuthenticated ? (
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <Link
+                        href="/dashboard"
+                        onClick={() => setIsOpen(false)}
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-bright)]"
+                      >
+                        <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                        Dashboard
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsOpen(false);
+                          signOut({ callbackUrl: "/" });
+                        }}
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--muted)] hover:border-red-500/50 hover:text-red-300"
+                      >
+                        <LogOut className="h-4 w-4" aria-hidden="true" />
+                        Logout
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <Link
+                        href="/login"
+                        onClick={() => setIsOpen(false)}
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--fg)] hover:border-[var(--accent)]"
+                      >
+                        <LogIn
+                          className="h-4 w-4 text-[var(--accent-bright)]"
+                          aria-hidden="true"
+                        />
+                        Sign In
+                      </Link>
+                      <Link
+                        href="/register"
+                        onClick={() => setIsOpen(false)}
+                        className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--fg)] hover:border-[var(--accent)]"
+                      >
+                        <UserPlus
+                          className="h-4 w-4 text-[var(--accent-bright)]"
+                          aria-hidden="true"
+                        />
+                        Register
+                      </Link>
+                    </div>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => handleMobileNavClick("#contact")}

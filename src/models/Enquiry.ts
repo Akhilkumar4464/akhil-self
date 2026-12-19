@@ -45,6 +45,10 @@ const EnquirySchema = new Schema(
       type: String,
       default: "",
     },
+    userId: {
+      type: String,
+      default: null,
+    },
     status: {
       type: String,
       enum: ["new", "contacted", "archived"],
@@ -57,6 +61,7 @@ const EnquirySchema = new Schema(
 );
 
 EnquirySchema.index({ createdAt: -1 });
+EnquirySchema.index({ email: 1, createdAt: -1 });
 
 export type EnquiryDocument = InferSchemaType<typeof EnquirySchema>;
 

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/react";
+import { AuthSessionProvider } from "@/components/auth/AuthSessionProvider";
 import { MotionConfigProvider } from "@/components/motion/MotionConfigProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
@@ -82,7 +83,9 @@ export default function RootLayout({
     >
       <body className="min-h-screen antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-fg)]">
         <JsonLd />
-        <MotionConfigProvider>{children}</MotionConfigProvider>
+        <AuthSessionProvider>
+          <MotionConfigProvider>{children}</MotionConfigProvider>
+        </AuthSessionProvider>
         <Analytics />
       </body>
     </html>
